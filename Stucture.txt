@@ -1,0 +1,229 @@
+task-management-system/
+│
+├── 📁 .next/                          # Next.js build output (auto-generated)
+├── 📁 node_modules/                   # Dependencies (auto-generated)
+├── 📁 prisma/
+│   ├── 📁 migrations/
+│   │   └── 📁 20231201000000_init/
+│   │       └── migration.sql          # Database migration SQL
+│   ├── schema.prisma                  # Database schema definition
+│   └── seed.ts                        # Database seed data
+│
+├── 📁 src/
+│   ├── 📁 app/                        # Next.js 14 App Router
+│   │   ├── 📁 (auth)/                 # Auth route group
+│   │   │   ├── 📁 login/
+│   │   │   │   └── page.tsx           # Login page
+│   │   │   └── 📁 register/
+│   │   │       └── page.tsx           # Registration page
+│   │   │
+│   │   ├── 📁 api/                    # API routes
+│   │   │   ├── 📁 auth/
+│   │   │   │   ├── 📁 login/
+│   │   │   │   │   └── route.ts       # POST /api/auth/login
+│   │   │   │   ├── 📁 logout/
+│   │   │   │   │   └── route.ts       # POST /api/auth/logout
+│   │   │   │   ├── 📁 me/
+│   │   │   │   │   └── route.ts       # GET /api/auth/me
+│   │   │   │   └── 📁 register/
+│   │   │   │       └── route.ts       # POST /api/auth/register
+│   │   │   │
+│   │   │   ├── 📁 dashboard/
+│   │   │   │   └── 📁 stats/
+│   │   │   │       └── route.ts       # GET /api/dashboard/stats
+│   │   │   │
+│   │   │   ├── 📁 tasks/
+│   │   │   │   ├── route.ts           # GET/POST /api/tasks
+│   │   │   │   └── 📁 [id]/
+│   │   │   │       ├── route.ts       # GET/PUT/DELETE /api/tasks/[id]
+│   │   │   │       └── 📁 comments/
+│   │   │   │           └── route.ts   # POST /api/tasks/[id]/comments
+│   │   │   │
+│   │   │   └── 📁 teams/
+│   │   │       ├── route.ts           # GET/POST /api/teams
+│   │   │       └── 📁 [id]/
+│   │   │           ├── route.ts       # GET/PUT/DELETE /api/teams/[id]
+│   │   │           └── 📁 invite/
+│   │   │               └── route.ts   # POST /api/teams/[id]/invite
+│   │   │
+│   │   ├── 📁 dashboard/
+│   │   │   ├── layout.tsx             # Dashboard layout with sidebar
+│   │   │   └── page.tsx               # Main dashboard page
+│   │   │
+│   │   ├── 📁 profile/
+│   │   │   ├── layout.tsx             # Profile layout
+│   │   │   └── page.tsx               # User profile page
+│   │   │
+│   │   ├── 📁 tasks/
+│   │   │   ├── layout.tsx             # Tasks layout
+│   │   │   ├── page.tsx               # Tasks list page
+│   │   │   ├── 📁 new/
+│   │   │   │   └── page.tsx           # Create new task
+│   │   │   └── 📁 [id]/
+│   │   │       ├── page.tsx           # Task detail page
+│   │   │       └── 📁 edit/
+│   │   │           └── page.tsx       # Edit task page
+│   │   │
+│   │   ├── 📁 teams/
+│   │   │   ├── layout.tsx             # Teams layout
+│   │   │   ├── page.tsx               # Teams list page
+│   │   │   ├── 📁 new/
+│   │   │   │   └── page.tsx           # Create new team
+│   │   │   └── 📁 [id]/
+│   │   │       ├── page.tsx           # Team detail page
+│   │   │       ├── 📁 edit/
+│   │   │       │   └── page.tsx       # Edit team page
+│   │   │       └── 📁 settings/
+│   │   │           └── page.tsx       # Team settings
+│   │   │
+│   │   ├── favicon.ico                # App favicon
+│   │   ├── globals.css                # Global CSS styles
+│   │   ├── layout.tsx                 # Root layout
+│   │   └── page.tsx                   # Landing page
+│   │
+│   ├── 📁 components/                 # Reusable components
+│   │   ├── 📁 features/               # Feature-specific components
+│   │   │   ├── 📁 auth/
+│   │   │   │   ├── login-form.tsx
+│   │   │   │   └── register-form.tsx
+│   │   │   │
+│   │   │   ├── 📁 dashboard/
+│   │   │   │   ├── stats-cards.tsx
+│   │   │   │   ├── recent-tasks.tsx
+│   │   │   │   └── team-overview.tsx
+│   │   │   │
+│   │   │   ├── 📁 tasks/
+│   │   │   │   ├── task-card.tsx
+│   │   │   │   ├── task-form.tsx
+│   │   │   │   ├── task-list.tsx
+│   │   │   │   ├── task-filters.tsx
+│   │   │   │   └── kanban-board.tsx
+│   │   │   │
+│   │   │   └── 📁 teams/
+│   │   │       ├── team-card.tsx
+│   │   │       ├── team-form.tsx
+│   │   │       ├── member-list.tsx
+│   │   │       └── invite-form.tsx
+│   │   │
+│   │   ├── 📁 layout/                 # Layout components
+│   │   │   ├── header.tsx
+│   │   │   ├── sidebar.tsx
+│   │   │   ├── navigation.tsx
+│   │   │   └── mobile-nav.tsx
+│   │   │
+│   │   ├── 📁 providers/              # Context providers
+│   │   │   ├── theme-provider.tsx
+│   │   │   ├── query-provider.tsx
+│   │   │   └── auth-provider.tsx
+│   │   │
+│   │   ├── 📁 ui/                     # Base UI components (shadcn/ui)
+│   │   │   ├── avatar.tsx
+│   │   │   ├── button.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── dialog.tsx
+│   │   │   ├── dropdown-menu.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── label.tsx
+│   │   │   ├── select.tsx
+│   │   │   ├── skeleton.tsx
+│   │   │   ├── tabs.tsx
+│   │   │   ├── textarea.tsx
+│   │   │   ├── toast.tsx
+│   │   │   ├── toaster.tsx
+│   │   │   └── use-toast.ts
+│   │   │
+│   │   └── error-boundary.tsx         # Error boundary component
+│   │
+│   ├── 📁 lib/                        # Utility libraries
+│   │   ├── auth.ts                    # Authentication utilities
+│   │   ├── db.ts                      # Database connection
+│   │   ├── env.ts                     # Environment validation
+│   │   ├── utils.ts                   # General utilities
+│   │   └── validations.ts             # Zod validation schemas
+│   │
+│   ├── 📁 hooks/                      # Custom React hooks
+│   │   ├── use-auth.ts
+│   │   ├── use-debounce.ts
+│   │   ├── use-local-storage.ts
+│   │   └── use-tasks.ts
+│   │
+│   ├── 📁 styles/                     # Additional styles
+│   │   └── components.css
+│   │
+│   └── 📁 types/                      # TypeScript type definitions
+│       ├── index.ts                   # Main types export
+│       ├── auth.ts                    # Authentication types
+│       ├── api.ts                     # API response types
+│       └── database.ts                # Database types
+│
+├── 📁 __tests__/                      # Test files
+│   ├── 📁 components/
+│   │   ├── 📁 ui/
+│   │   │   └── Button.test.tsx
+│   │   └── 📁 features/
+│   │       └── auth/
+│   │           └── LoginForm.test.tsx
+│   │
+│   ├── 📁 lib/
+│   │   ├── auth.test.ts
+│   │   └── utils.test.ts
+│   │
+│   ├── 📁 api/
+│   │   └── 📁 auth/
+│   │       └── login.test.ts
+│   │
+│   └── 📁 pages/
+│       └── dashboard.test.tsx
+│
+├── 📁 public/                         # Static assets
+│   ├── 📁 images/
+│   │   ├── logo.svg
+│   │   └── placeholder.png
+│   │
+│   ├── 📁 icons/
+│   │   ├── icon-192x192.png
+│   │   └── icon-512x512.png
+│   │
+│   └── manifest.json                  # PWA manifest
+│
+├── 📁 docs/                           # Documentation
+│   ├── 📁 api/
+│   │   ├── authentication.md
+│   │   ├── teams.md
+│   │   └── tasks.md
+│   │
+│   ├── 📁 deployment/
+│   │   ├── docker.md
+│   │   ├── vercel.md
+│   │   └── railway.md
+│   │
+│   └── 📁 development/
+│       ├── setup.md
+│       ├── contributing.md
+│       └── testing.md
+│
+├── 📁 scripts/                        # Build and utility scripts
+│   ├── seed.ts
+│   ├── migrate.ts
+│   └── build.ts
+│
+├── .dockerignore                      # Docker ignore file
+├── .env.example                       # Environment variables template
+├── .env.local                         # Local environment (git-ignored)
+├── .eslintrc.json                     # ESLint configuration
+├── .gitignore                         # Git ignore file
+├── .prettierrc                        # Prettier configuration
+├── components.json                    # shadcn/ui configuration
+├── docker-compose.yml                 # Docker compose configuration
+├── Dockerfile                         # Docker build instructions
+├── jest.config.js                     # Jest testing configuration
+├── jest.setup.js                      # Jest setup file
+├── middleware.ts                      # Next.js middleware
+├── next-env.d.ts                      # Next.js TypeScript definitions
+├── next.config.js                     # Next.js configuration
+├── package.json                       # Package dependencies and scripts
+├── package-lock.json                  # Exact dependency versions
+├── postcss.config.js                  # PostCSS configuration
+├── README.md                          # Project documentation
+├── tailwind.config.js                 # Tailwind CSS configuration
+└── tsconfig.json                      # TypeScript configuration
